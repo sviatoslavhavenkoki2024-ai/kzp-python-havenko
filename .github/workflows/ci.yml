@@ -48,11 +48,12 @@ jobs:
           python -m venv .venv-wheel
           if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv-wheel/Scripts/python; else PY=.venv-wheel/bin/python; fi
           $PY -m pip install dist/*.whl
-          $PY -m kzp_lab06.cli data/input.csv reports/wheel-summary.txt
+          $PY -m kzp_lab06.cli data/input.csv reports/wheel-v6.txt
+          $PY -m kzp_lab07.cli data/input.csv reports/wheel-v7.txt
 
       - name: Upload wheel
         uses: actions/upload-artifact@v4
         with:
-          name: kzp-schedule-report-${{ matrix.os }}-${{ github.run_number }}
+          name: kzp-oop-report-${{ matrix.os }}-${{ github.run_number }}
           path: dist/*.whl
           if-no-files-found: error
